@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#071426">
+    <meta name="description" content="A magical Christmas journey awaits you.">
+
+    <title>Christmas — A Journey Home</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main id="journey">
+
+        <!-- SCENE 1: ARRIVAL -->
+        <section class="scene scene-arrival" id="arrival">
+
+            <div class="scene-background village-background"></div>
+
+            <div class="scene-content arrival-content">
+
+                <p class="eyebrow">A LITTLE CHRISTMAS SURPRISE</p>
+
+                <h1>
+                    Christmas,<br>
+                    <span>A Journey Home</span>
+                </h1>
+
+                <p class="scene-description">
+                    Somewhere in a little village,
+                    a Christmas surprise is waiting for you.
+                </p>
+
+                <div class="scroll-indicator">
+                    <span>Swipe up to begin</span>
+                    <div class="scroll-arrow">↓</div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SCENE 2: THE VILLAGE -->
+        <section class="scene scene-village" id="village">
+
+            <div class="scene-background street-background"></div>
+
+            <div class="scene-content">
+
+                <p class="eyebrow">A WINTER EVENING</p>
+
+                <h2>Through the village</h2>
+
+                <p>
+                    The lights are glowing, the snow is falling,
+                    and Christmas is everywhere.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- SCENE 3: THE HOUSE -->
+        <section class="scene scene-house" id="house">
+
+            <div class="scene-background cottage-background"></div>
+
+            <div class="scene-content">
+
+                <p class="eyebrow">SOMEWHERE WARM</p>
+
+                <h2>A special little house</h2>
+
+                <p>
+                    There's somewhere waiting for you.
+                    Let's go inside.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- SCENE 4: INSIDE -->
+        <section class="scene scene-interior" id="interior">
+
+            <div class="scene-background interior-background"></div>
+
+            <div class="scene-content">
+
+                <p class="eyebrow">WELCOME HOME</p>
+
+                <h2>Christmas is here</h2>
+
+                <p>
+                    A little warmth, a little magic,
+                    and a present waiting beneath the tree.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- SCENE 5: THE PRESENT -->
+        <section class="scene scene-gift" id="gift">
+
+            <div class="scene-background gift-background"></div>
+
+            <div class="scene-content gift-content">
+
+                <p class="eyebrow">SOMETHING FOR YOU</p>
+
+                <h2>A Christmas present</h2>
+
+                <button id="openGift" class="gift-button">
+                    Open your present
+                </button>
+
+                <div id="greeting" class="greeting hidden">
+
+                    <p class="eyebrow">A MESSAGE JUST FOR YOU</p>
+
+                    <h2 id="greetingTitle">
+                        Merry Christmas!
+                    </h2>
+
+                    <p id="greetingMessage">
+                        May your Christmas be filled with happiness,
+                        peace and beautiful memories.
+                    </p>
+
+                    <p id="senderName" class="sender-name"></p>
+
+                    <div class="reply-section">
+
+                        <h3>Send a Christmas wish back</h3>
+
+                        <textarea
+                            id="replyMessage"
+                            placeholder="Write your Christmas wishes..."
+                            rows="4"
+                        ></textarea>
+
+                        <button id="replyButton">
+                            Reply through WhatsApp
+                        </button>
+
+                        <button id="copyReply">
+                            Copy my message
+                        </button>
+
+                    </div>
+
+                    <button id="replayJourney" class="replay-button">
+                        Replay the journey
+                    </button>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
