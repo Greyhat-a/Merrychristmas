@@ -1,0 +1,437 @@
+/* =========================================
+   CHRISTMAS — A JOURNEY HOME
+   Main stylesheet
+========================================= */
+
+:root {
+    --night: #071426;
+    --deep-blue: #10243b;
+    --gold: #e8c887;
+    --warm-white: #fff8ed;
+    --muted-white: rgba(255, 248, 237, 0.78);
+    --glass: rgba(7, 20, 38, 0.55);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--night);
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--night);
+    color: var(--warm-white);
+    overflow-x: hidden;
+}
+
+/* =========================================
+   SCENE STRUCTURE
+========================================= */
+
+#journey {
+    width: 100%;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 40px 22px;
+    scroll-margin-top: 0;
+}
+
+.scene-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-color: var(--night);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transform: scale(1.02);
+}
+
+/* Dark cinematic overlay */
+
+.scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(3, 12, 25, 0.30),
+            rgba(3, 12, 25, 0.50),
+            rgba(3, 12, 25, 0.78)
+        );
+}
+
+/* =========================================
+   BACKGROUND IMAGE PLACEHOLDERS
+========================================= */
+
+.village-background {
+    background-image:
+        linear-gradient(135deg, #142d46, #071426);
+}
+
+.street-background {
+    background-image:
+        linear-gradient(135deg, #263c50, #101b2b);
+}
+
+.cottage-background {
+    background-image:
+        linear-gradient(135deg, #263a48, #111b2a);
+}
+
+.interior-background {
+    background-image:
+        linear-gradient(135deg, #63462e, #211a19);
+}
+
+.gift-background {
+    background-image:
+        radial-gradient(
+            circle at center,
+            #263d52,
+            #071426 75%
+        );
+}
+
+/* =========================================
+   SCENE CONTENT
+========================================= */
+
+.scene-content {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+    text-align: center;
+    padding: 25px;
+    animation: sceneAppear 1.2s ease both;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.scene h1 {
+    font-size: clamp(42px, 9vw, 82px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.scene h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.scene h2 {
+    font-size: clamp(34px, 7vw, 58px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.scene-description,
+.scene-content > p:not(.eyebrow) {
+    max-width: 470px;
+    margin: 20px auto;
+    color: var(--muted-white);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   ARRIVAL SCENE
+========================================= */
+
+.arrival-content {
+    padding-bottom: 60px;
+}
+
+.scroll-indicator {
+    margin-top: 75px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted-white);
+}
+
+.scroll-arrow {
+    margin-top: 14px;
+    color: var(--gold);
+    font-size: 25px;
+    animation: arrowFloat 1.8s ease-in-out infinite;
+}
+
+/* =========================================
+   GIFT INTERACTION
+========================================= */
+
+.gift-content {
+    max-width: 650px;
+}
+
+.gift-button,
+#replyButton,
+#copyReply,
+.replay-button {
+    display: inline-block;
+    padding: 15px 27px;
+    margin-top: 20px;
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+    background: var(--gold);
+    color: #172235;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.gift-button:hover,
+#replyButton:hover,
+#copyReply:hover,
+.replay-button:hover {
+    background: #f6dfb1;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(232, 200, 135, 0.2);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   GREETING REVEAL
+========================================= */
+
+.greeting {
+    margin-top: 45px;
+    padding: 25px 10px;
+    animation: greetingReveal 1.3s ease both;
+}
+
+.greeting h2 {
+    color: var(--gold);
+}
+
+.greeting > p:not(.eyebrow) {
+    max-width: 490px;
+    margin: 18px auto;
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--muted-white);
+}
+
+.sender-name {
+    color: var(--gold) !important;
+    font-style: italic;
+    margin-top: 30px !important;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   REPLY SECTION
+========================================= */
+
+.reply-section {
+    max-width: 450px;
+    margin: 55px auto 0;
+    padding-top: 30px;
+    border-top: 1px solid rgba(232, 200, 135, 0.25);
+}
+
+.reply-section h3 {
+    font-size: 23px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.reply-section textarea {
+    display: block;
+    width: 100%;
+    min-height: 110px;
+    padding: 15px;
+    resize: vertical;
+    border: 1px solid rgba(232, 200, 135, 0.4);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.07);
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.reply-section textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+#replyButton,
+#copyReply {
+    width: 100%;
+    margin-top: 12px;
+}
+
+#copyReply {
+    background: transparent;
+    color: var(--gold);
+}
+
+/* =========================================
+   REPLAY BUTTON
+========================================= */
+
+.replay-button {
+    margin-top: 40px;
+    background: transparent;
+    color: var(--gold);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes sceneAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes greetingReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes arrowFloat {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: translateY(10px);
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .scene {
+        padding: 30px 18px;
+    }
+
+    .scene-content {
+        padding: 15px 5px;
+    }
+
+    .scene h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .scene h2 {
+        margin-bottom: 15px;
+    }
+
+    .scene-description,
+    .scene-content > p:not(.eyebrow) {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .scroll-indicator {
+        margin-top: 55px;
+    }
+
+    .greeting {
+        padding: 20px 0;
+    }
+
+    .reply-section {
+        margin-top: 40px;
+    }
+
+    .gift-button,
+    #replyButton,
+    #copyReply,
+    .replay-button {
+        min-height: 48px;
+        width: 100%;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
